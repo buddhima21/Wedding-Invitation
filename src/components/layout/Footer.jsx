@@ -6,13 +6,15 @@ import { ClosingFlourish } from '../common'
  */
 export function Footer() {
   return (
-    <footer className="py-section-sm md:py-section-lg bg-surface-container border-t border-outline-variant">
+    <footer className="py-section-sm md:py-section-lg bg-[#FAF4EB] border-t border-outline-variant">
       <div className="max-w-3xl mx-auto px-page-margin text-center flex flex-col items-center gap-gutter-md">
-        <img
-          src={COUPLE.logo}
-          alt={COUPLE.logoAlt}
-          className="w-28 h-28 object-contain mix-blend-multiply brightness-[1.10] contrast-[1.16]"
-        />
+        <span className="flex h-24 w-24 items-center justify-center rounded-full border border-[#B89554]/35 bg-[#FAF4EB] p-1 shadow-sm">
+          <img
+            src={COUPLE.logo}
+            alt={COUPLE.logoAlt}
+            className="h-full w-full rounded-full object-contain mix-blend-multiply"
+          />
+        </span>
 
         <p className="font-label text-label-lg uppercase text-on-surface-variant">
           {COUPLE.weddingDateLabel}

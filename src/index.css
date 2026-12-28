@@ -331,6 +331,7 @@
 
 .falling-petal-drop {
   will-change: transform;
+  filter: drop-shadow(0 1px 3px rgba(70, 58, 50, 0.2));
   animation: petal-fall var(--petal-duration, 16s) linear var(--petal-delay, 0s) infinite;
 }
 

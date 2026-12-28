@@ -63,7 +63,9 @@ function FlowerShape({ color, center }) {
  * Lightweight, non-interactive overlay of gently falling sage leaves,
  * champagne petals, and ivory blossoms matching the invitation palette.
  */
-export function FallingPetals() {
+export function FallingPetals({ active }) {
+  if (!active) return null
+
   return (
     <div
       aria-hidden="true"
@@ -77,10 +79,10 @@ export function FallingPetals() {
           }`}
           style={{
             left: petal.left,
-            width: petal.size,
-            height: petal.size,
-            opacity: petal.opacity,
-            '--petal-duration': `${petal.duration}s`,
+            width: petal.size * 1.35,
+            height: petal.size * 1.35,
+            opacity: Math.min(petal.opacity + 0.2, 0.9),
+            '--petal-duration': `${petal.duration * 0.75}s`,
             '--petal-delay': `${petal.delay}s`,
             '--petal-sway': `${petal.sway}px`,
             '--petal-sway-duration': `${Math.max(4, petal.duration * 0.34)}s`,

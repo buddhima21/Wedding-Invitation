@@ -49,7 +49,7 @@ function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <FallingPetals />
+      <FallingPetals active={isEnvelopeOpen} />
       <Envelope isOpen={isEnvelopeOpen} onOpen={handleOpenInvitation} />
       <Navbar onReplayEnvelope={handleReplayEnvelope} />
       <main>
