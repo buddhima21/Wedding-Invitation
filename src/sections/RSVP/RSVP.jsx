@@ -3,17 +3,55 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { Reveal, SECTION_EASE } from '../../components/animations'
 import { Button, SectionHeading } from '../../components/common'
 import { RSVP_DATA } from '../../data'
+import { submitRsvp } from '../../utils'
 
 export default function RSVP() {
   const [guestName, setGuestName] = useState('')
+  const [phone, setPhone] = useState('')
   const [attendance, setAttendance] = useState('accept')
   const [guests, setGuests] = useState('1')
   const [message, setMessage] = useState('')
+  const [isSubmitting, setIsSubmitting] = useState(false)
+  const [errorMessage, setErrorMessage] = useState('')
   const [isSubmitted, setIsSubmitted] = useState(false)
 
-  const handleSubmit = (event) => {
+  const isAttending = attendance === 'accept'
+
+  const resetForm = () => {
+    setGuestName('')
+    setPhone('')
+    setAttendance('accept')
+    setGuests('1')
+    setMessage('')
+    setErrorMessage('')
+  }
+
+  const handleSubmit = async (event) => {
     event.preventDefault()
-    setIsSubmitted(true)
+    if (isSubmitting) return
+
+    setErrorMessage('')
+    setIsSubmitting(true)
+
+    try {
+      await submitRsvp({
+        guestName: guestName.trim(),
+        phone: phone.trim(),
+        attendance: isAttending ? 'Joyfully Accepts' : 'Regretfully Declines',
+        guests: isAttending ? Number(guests) : 0,
+        message: message.trim(),
+      })
+
+      resetForm()
+      setIsSubmitted(true)
+    } catch (error) {
+      setErrorMessage(
+        error?.message ||
+          'Something went wrong while saving your RSVP. Please try again or contact us directly below.'
+      )
+    } finally {
+      setIsSubmitting(false)
+    }
   }
 
   return (
@@ -38,15 +76,32 @@ export default function RSVP() {
               <input
                 type="text"
                 required
+                disabled={isSubmitting}
                 value={guestName}
                 onChange={(event) => setGuestName(event.target.value)}
                 placeholder="Enter your full name"
-                className="w-full min-h-12 px-gutter-md py-gutter-sm bg-surface text-on-surface placeholder:text-on-surface-variant border border-outline-variant rounded-sm font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
+                className="w-full min-h-12 px-gutter-md py-gutter-sm bg-surface text-on-surface placeholder:text-on-surface-variant border border-outline-variant rounded-sm font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none disabled:opacity-60"
+              />
+            </label>
+
+            {/* Phone / WhatsApp Number */}
+            <label className="flex flex-col gap-gutter-sm w-full">
+              <span className="font-label text-label-sm uppercase text-on-surface">
+                Phone / WhatsApp Number
+              </span>
+              <input
+                type="tel"
+                required
+                disabled={isSubmitting}
+                value={phone}
+                onChange={(event) => setPhone(event.target.value)}
+                placeholder="e.g. 077 123 4567"
+                className="w-full min-h-12 px-gutter-md py-gutter-sm bg-surface text-on-surface placeholder:text-on-surface-variant border border-outline-variant rounded-sm font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none disabled:opacity-60"
               />
             </label>
 
             {/* Attendance Confirmation */}
-            <fieldset className="flex flex-col gap-gutter-sm">
+            <fieldset className="flex flex-col gap-gutter-sm" disabled={isSubmitting}>
               <legend className="font-label text-label-sm uppercase text-on-surface mb-gutter-xs">
                 Attendance Confirmation
               </legend>
@@ -81,15 +136,20 @@ export default function RSVP() {
                 Number of Guests
               </span>
               <select
-                value={guests}
+                value={isAttending ? guests : '0'}
+                disabled={!isAttending || isSubmitting}
                 onChange={(event) => setGuests(event.target.value)}
-                className="w-full min-h-12 px-gutter-md py-gutter-sm bg-surface text-on-surface border border-outline-variant rounded-sm font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
+                className="w-full min-h-12 px-gutter-md py-gutter-sm bg-surface text-on-surface border border-outline-variant rounded-sm font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none disabled:opacity-60"
               >
-                {RSVP_DATA.guestOptions.map((label, index) => (
-                  <option key={label} value={String(index + 1)}>
-                    {label}
-                  </option>
-                ))}
+                {!isAttending ? (
+                  <option value="0">0 Guests</option>
+                ) : (
+                  RSVP_DATA.guestOptions.map((label, index) => (
+                    <option key={label} value={String(index + 1)}>
+                      {label}
+                    </option>
+                  ))
+                )}
               </select>
             </label>
 
@@ -100,15 +160,27 @@ export default function RSVP() {
               </span>
               <textarea
                 rows={3}
+                disabled={isSubmitting}
                 value={message}
                 onChange={(event) => setMessage(event.target.value)}
                 placeholder="Share a warm note for the couple or any dietary preferences..."
-                className="w-full px-gutter-md py-gutter-sm bg-surface text-on-surface placeholder:text-on-surface-variant border border-outline-variant rounded-sm font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
+                className="w-full px-gutter-md py-gutter-sm bg-surface text-on-surface placeholder:text-on-surface-variant border border-outline-variant rounded-sm font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none disabled:opacity-60"
               />
             </label>
 
-            <Button type="submit" className="w-full">
-              <span className="font-label text-label-lg">Send RSVP</span>
+            {errorMessage && (
+              <p
+                role="alert"
+                className="px-gutter-md py-gutter-sm bg-error/10 border border-error/30 rounded-sm font-body text-body-md text-error"
+              >
+                {errorMessage}
+              </p>
+            )}
+
+            <Button type="submit" disabled={isSubmitting} className="w-full disabled:opacity-70">
+              <span className="font-label text-label-lg">
+                {isSubmitting ? 'Sending RSVP...' : 'Send RSVP'}
+              </span>
             </Button>
           </form>
 
@@ -133,6 +205,13 @@ export default function RSVP() {
                 <p className="font-body text-body-md text-on-surface-variant">
                   {RSVP_DATA.successMessage}
                 </p>
+                <button
+                  type="button"
+                  onClick={() => setIsSubmitted(false)}
+                  className="mt-gutter-xs font-label text-label-sm uppercase text-primary underline underline-offset-4 hover:text-secondary transition-colors duration-state-change cursor-pointer"
+                >
+                  Dismiss
+                </button>
               </motion.div>
             )}
           </AnimatePresence>
