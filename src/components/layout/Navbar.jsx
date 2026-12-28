@@ -5,7 +5,7 @@ import { COUPLE, NAV_LINKS } from '../../data'
  */
 export function Navbar({ onReplayEnvelope }) {
   return (
-    <header className="sticky top-0 z-30 bg-surface/95 backdrop-blur-xs border-b border-outline-variant">
+    <header className="sticky top-0 z-30 bg-surface border-b border-outline-variant">
       <nav
         aria-label="Invitation sections"
         className="max-w-6xl mx-auto px-page-margin h-16 flex items-center justify-between gap-gutter-md"
@@ -13,12 +13,12 @@ export function Navbar({ onReplayEnvelope }) {
         <a
           href="#hero"
           aria-label="Back to top"
-          className="inline-flex items-center justify-center shrink-0 transition-transform duration-state-change hover:scale-105"
+          className="inline-flex items-center justify-center shrink-0 transition-opacity duration-state-change hover:opacity-80"
         >
           <img
             src={COUPLE.logo}
             alt={COUPLE.logoAlt}
-            className="h-14 w-14 object-contain mix-blend-multiply brightness-[1.06] contrast-[1.08]"
+            className="h-14 w-14 object-contain mix-blend-multiply brightness-[1.10] contrast-[1.16]"
           />
         </a>
 

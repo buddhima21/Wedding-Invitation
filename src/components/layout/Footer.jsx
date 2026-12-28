@@ -11,7 +11,7 @@ export function Footer() {
         <img
           src={COUPLE.logo}
           alt={COUPLE.logoAlt}
-          className="w-28 h-28 object-contain mix-blend-multiply brightness-[1.06] contrast-[1.08]"
+          className="w-28 h-28 object-contain mix-blend-multiply brightness-[1.10] contrast-[1.16]"
         />
 
         <p className="font-label text-label-lg uppercase text-on-surface-variant">
