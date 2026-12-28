@@ -15,12 +15,33 @@ import {
 
 function App() {
   const [isEnvelopeOpen, setIsEnvelopeOpen] = useState(false)
+  const [arePetalsActive, setArePetalsActive] = useState(false)
   const scrollTimerRef = useRef(null)
+  const petalTimerRef = useRef(null)
+  const scrollEndHandlerRef = useRef(null)
+
+  const activatePetals = () => {
+    if (petalTimerRef.current) {
+      window.clearTimeout(petalTimerRef.current)
+      petalTimerRef.current = null
+    }
+    if (scrollEndHandlerRef.current) {
+      window.removeEventListener('scrollend', scrollEndHandlerRef.current)
+      scrollEndHandlerRef.current = null
+    }
+    setArePetalsActive(true)
+  }
 
   useEffect(() => {
     return () => {
       if (scrollTimerRef.current) {
         window.clearTimeout(scrollTimerRef.current)
+      }
+      if (petalTimerRef.current) {
+        window.clearTimeout(petalTimerRef.current)
+      }
+      if (scrollEndHandlerRef.current) {
+        window.removeEventListener('scrollend', scrollEndHandlerRef.current)
       }
     }
   }, [])
@@ -31,11 +52,15 @@ function App() {
     if (scrollTimerRef.current) {
       window.clearTimeout(scrollTimerRef.current)
     }
+    setArePetalsActive(false)
     scrollTimerRef.current = window.setTimeout(() => {
+      scrollEndHandlerRef.current = activatePetals
+      window.addEventListener('scrollend', activatePetals, { once: true })
       document.getElementById('hero')?.scrollIntoView({
         behavior: 'smooth',
         block: 'start',
       })
+      petalTimerRef.current = window.setTimeout(activatePetals, 1600)
     }, 1400)
   }
 
@@ -44,12 +69,21 @@ function App() {
       window.clearTimeout(scrollTimerRef.current)
     }
     setIsEnvelopeOpen(false)
+    setArePetalsActive(false)
+    if (petalTimerRef.current) {
+      window.clearTimeout(petalTimerRef.current)
+      petalTimerRef.current = null
+    }
+    if (scrollEndHandlerRef.current) {
+      window.removeEventListener('scrollend', scrollEndHandlerRef.current)
+      scrollEndHandlerRef.current = null
+    }
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 
   return (
     <MotionConfig reducedMotion="user">
-      <FallingPetals active={isEnvelopeOpen} />
+      <FallingPetals active={arePetalsActive} />
       <Envelope isOpen={isEnvelopeOpen} onOpen={handleOpenInvitation} />
       <Navbar onReplayEnvelope={handleReplayEnvelope} />
       <main>
