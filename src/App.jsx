@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { MotionConfig } from 'framer-motion'
+import { FallingPetals } from './components/animations'
 import { Footer, Navbar } from './components/layout'
 import {
   Countdown,
@@ -48,6 +49,7 @@ function App() {
 
   return (
     <MotionConfig reducedMotion="user">
+      <FallingPetals />
       <Envelope isOpen={isEnvelopeOpen} onOpen={handleOpenInvitation} />
       <Navbar onReplayEnvelope={handleReplayEnvelope} />
       <main>

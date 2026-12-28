@@ -164,94 +164,75 @@
 }
 
 .handmade-paper {
-  background-color: #f8f1e9;
+  background-color: #F6EFE6;
   background-image:
-    radial-gradient(ellipse at 25% 15%, rgba(255, 253, 249, 0.85), transparent 60%),
-    radial-gradient(ellipse at 80% 85%, rgba(229, 211, 181, 0.35), transparent 55%),
-    radial-gradient(rgba(85, 69, 55, 0.028) 1px, transparent 0),
-    radial-gradient(rgba(184, 149, 84, 0.02) 1px, transparent 0);
-  background-size: 100% 100%, 100% 100%, 18px 18px, 29px 29px;
-  background-position: 0 0, 0 0, 0 0, 9px 9px;
+    radial-gradient(ellipse at 50% 42%, rgba(255, 253, 249, 0.85) 0%, rgba(233, 222, 206, 0.45) 68%, rgba(215, 200, 178, 0.52) 100%),
+    radial-gradient(rgba(85, 69, 55, 0.032) 1px, transparent 0),
+    radial-gradient(rgba(184, 149, 84, 0.025) 1px, transparent 0);
+  background-size: 100% 100%, 22px 22px, 34px 34px;
+  background-position: 0 0, 0 0, 11px 11px;
+}
+
+.envelope-stage {
+  perspective: 1600px;
+}
+
+.envelope-3d {
+  transform-style: preserve-3d;
 }
 
 .envelope-studio-shadow {
   box-shadow:
-    0 28px 56px -14px rgba(85, 69, 55, 0.18),
-    0 12px 24px -8px rgba(85, 69, 55, 0.11),
-    0 1px 3px rgba(85, 69, 55, 0.08),
-    inset 0 1px 0 rgba(255, 253, 249, 0.9);
+    0 34px 68px -22px rgba(70, 58, 50, 0.34),
+    0 16px 32px -12px rgba(70, 58, 50, 0.18),
+    0 4px 10px -2px rgba(70, 58, 50, 0.09),
+    inset 0 1px 0 rgba(255, 255, 255, 0.7);
 }
 
 .cotton-envelope-surface {
+  background-color: #F4EBDD;
   background-image:
-    linear-gradient(135deg, rgba(255, 253, 249, 0.55), rgba(244, 235, 221, 0.1) 55%, rgba(229, 211, 181, 0.28)),
-    radial-gradient(rgba(85, 69, 55, 0.035) 0.75px, transparent 0);
-  background-size: 100% 100%, 14px 14px;
-}
-
-.envelope-stage {
-  perspective: 1400px;
-}
-
-.envelope-3d {
-  isolation: isolate;
-  transform: rotateX(5deg) rotateY(-2deg);
-  transform-style: preserve-3d;
-  transition:
-    transform 700ms cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 700ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.envelope-3d::before {
-  position: absolute;
-  z-index: -1;
-  right: 3px;
-  bottom: -9px;
-  left: 3px;
-  height: 10px;
-  border: 1px solid rgba(184, 149, 84, 0.45);
-  border-top: 0;
-  border-radius: 0 0 3px 3px;
-  background: linear-gradient(180deg, #d6bd96, #b99a6a);
-  box-shadow: 0 12px 20px rgba(85, 69, 55, 0.18);
-  content: "";
-  pointer-events: none;
-  transform: rotateX(-25deg);
-  transform-origin: top;
-}
-
-@media (hover: hover) {
-  .envelope-3d:not(.is-open):hover {
-    transform: translateY(-5px) rotateX(2deg) rotateY(0deg) scale(1.01);
-  }
+    linear-gradient(155deg, rgba(254, 252, 249, 0.65) 0%, rgba(229, 211, 181, 0.28) 100%),
+    radial-gradient(rgba(85, 69, 55, 0.028) 1px, transparent 0);
+  background-size: 100% 100%, 16px 16px;
 }
 
 .envelope-flap {
-  transition: transform 950ms cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 600ms ease;
-  transform-style: preserve-3d;
-}
-
-.flap-top {
-  clip-path: polygon(0 0, 100% 0, 50% 58%);
-  filter: drop-shadow(0 5px 8px rgba(85, 69, 55, 0.12));
-  transform-origin: top center;
-  background: linear-gradient(165deg, #f8f1e9 0%, #f4ebdd 52%, #eadbc6 100%);
+  will-change: transform, opacity;
 }
 
 .flap-left {
   clip-path: polygon(0 0, 52% 50%, 0 100%);
-  background-image: linear-gradient(105deg, #f6efe4 0%, #efe2ce 100%);
+  background: linear-gradient(115deg, #F3E8D6 0%, #E7D7BE 62%, #DECBB0 100%);
 }
 
 .flap-right {
   clip-path: polygon(100% 0, 100% 100%, 48% 50%);
-  background-image: linear-gradient(255deg, #f2e7d7 0%, #e9d9c1 100%);
+  background: linear-gradient(245deg, #EFE2CE 0%, #E3D1B6 62%, #D7C1A2 100%);
+}
+
+.flap-bottom-wrap {
+  filter: drop-shadow(0 -5px 10px rgba(70, 58, 50, 0.11));
 }
 
 .flap-bottom {
   clip-path: polygon(0 100%, 50% 45%, 100% 100%);
-  background-image: linear-gradient(0deg, #f7f0e6 0%, #efe3d2 100%);
+  background: linear-gradient(180deg, #FBF6EE 0%, #F1E5D2 58%, #E6D5BC 100%);
+}
+
+.flap-top-wrap {
+  transform-origin: top center;
+  will-change: transform, opacity;
+  filter: drop-shadow(0 10px 18px rgba(70, 58, 50, 0.18));
+  transition: transform 950ms cubic-bezier(0.22, 1, 0.36, 1), filter 500ms ease;
+}
+
+.flap-top {
+  clip-path: polygon(0 0, 100% 0, 50% 58%);
+  background:
+    linear-gradient(180deg, #FEFCF8 0%, #F6EDE0 62%, #EADFCD 100%),
+    radial-gradient(rgba(85, 69, 55, 0.024) 1px, transparent 0);
+  background-size: 100% 100%, 16px 16px;
 }
 
 .invitation-card {
@@ -259,41 +240,37 @@
   transform: translateY(0);
   transition:
     transform 1050ms cubic-bezier(0.22, 1, 0.36, 1) 250ms,
-    opacity 700ms ease 200ms;
+    opacity 650ms ease 200ms;
 }
 
 .envelope-monogram {
-  box-shadow:
-    0 8px 18px -4px rgba(85, 69, 55, 0.18),
-    0 2px 5px rgba(85, 69, 55, 0.1),
-    inset 0 1px 1px rgba(255, 253, 249, 0.95),
-    inset 0 -1px 2px rgba(184, 149, 84, 0.22);
   transition:
     opacity 450ms ease,
     transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-#envelopeWrapper.is-open .flap-top {
-  z-index: 5;
-  filter: drop-shadow(0 -2px 4px rgba(85, 69, 55, 0.06));
+.is-open .flap-top-wrap {
   transform: rotateX(180deg);
+  filter: drop-shadow(0 2px 6px rgba(70, 58, 50, 0.08));
+  z-index: 5;
 }
 
-#envelopeWrapper.is-open .envelope-monogram {
+.is-open .envelope-monogram {
   opacity: 0;
   transform: translate(-50%, -50%) scale(0.92);
   pointer-events: none;
 }
 
-#envelopeWrapper.is-open .invitation-card {
+.is-open .invitation-card {
   opacity: 1;
-  transform: translate3d(0, -96px, 24px);
+  transform: translateY(-96px);
 }
 
 @keyframes gallery-marquee-left {
   0% {
     transform: translate3d(0, 0, 0);
   }
+
   100% {
     transform: translate3d(-50%, 0, 0);
   }
@@ -303,6 +280,7 @@
   0% {
     transform: translate3d(-50%, 0, 0);
   }
+
   100% {
     transform: translate3d(0, 0, 0);
   }
@@ -322,8 +300,47 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   .marquee-left,
   .marquee-right {
     animation: none;
+  }
+}
+
+@keyframes petal-fall {
+  0% {
+    transform: translate3d(0, -10vh, 0);
+  }
+
+  100% {
+    transform: translate3d(0, 110vh, 0);
+  }
+}
+
+@keyframes petal-sway {
+
+  0%,
+  100% {
+    transform: translate3d(calc(var(--petal-sway) * -0.5), 0, 0) rotate(-18deg) rotateY(0deg);
+  }
+
+  50% {
+    transform: translate3d(var(--petal-sway), 0, 0) rotate(22deg) rotateY(180deg);
+  }
+}
+
+.falling-petal-drop {
+  will-change: transform;
+  animation: petal-fall var(--petal-duration, 16s) linear var(--petal-delay, 0s) infinite;
+}
+
+.falling-petal-sway {
+  will-change: transform;
+  animation: petal-sway var(--petal-sway-duration, 5.5s) ease-in-out var(--petal-delay, 0s) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .falling-petals-layer {
+    display: none;
   }
 }
